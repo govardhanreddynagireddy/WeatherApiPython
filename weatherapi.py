@@ -3,11 +3,10 @@ import requests                           # To fetch data from the weather API
 from PyQt5.QtWidgets import QApplication, QLabel, QLineEdit, QPushButton, QVBoxLayout, QWidget
 from PyQt5.QtCore import Qt               # For alignment
 
-# ------------------------- Weather Application Class -------------------------
+# Weather Application Class 
 class Weather_app(QWidget):
     def __init__(self):
         super().__init__()
-
         # Creating UI widgets
         self.city_name = QLabel("Enter your city name", self)
         self.city_input = QLineEdit(self)
@@ -18,18 +17,14 @@ class Weather_app(QWidget):
         self.humidity_label = QLabel(self)
         self.wind_label = QLabel(self)
         self.pressure_label = QLabel(self)
-
-        self.initUI()   # Calling UI setup method
-
-    # ------------------------- UI Setup Function -------------------------
+        self.initUI()   
+    # UI Setup Function -
     def initUI(self):
-        self.setWindowTitle("The Weather App")   # Window title
-
-        # Vertical layout to align widgets
+        self.setWindowTitle("The Weather App")   
         vbox = QVBoxLayout()
         vbox.addWidget(self.city_name)
         vbox.addWidget(self.city_input)
-        vbox.addWidget(self.get_weather_button, alignment=Qt.AlignCenter)  # Center button
+        vbox.addWidget(self.get_weather_button, alignment=Qt.AlignCenter)  
         vbox.addWidget(self.temperature)
         vbox.addWidget(self.emoji_label)
         vbox.addWidget(self.description_label)
@@ -37,24 +32,20 @@ class Weather_app(QWidget):
         vbox.addWidget(self.wind_label)
         vbox.addWidget(self.pressure_label)
         self.setLayout(vbox)
-
         # Center alignment for labels only
         for widget in [
             self.city_name, self.temperature, self.emoji_label,
             self.description_label, self.humidity_label, self.wind_label, self.pressure_label
         ]:
             widget.setAlignment(Qt.AlignCenter)
-
         # Center alignment for QLineEdit separately
         self.city_input.setAlignment(Qt.AlignCenter)
-
         # Setting names for stylesheet customization
         self.city_name.setObjectName("city_name")
         self.city_input.setObjectName("city_input")
         self.get_weather_button.setObjectName("get_weather_button")
         self.description_label.setObjectName("description")
         self.emoji_label.setObjectName("emoji_label")
-
         # Applying CSS styles to the widgets
         self.setStyleSheet("""
             QLabel, QPushButton {
@@ -85,7 +76,7 @@ class Weather_app(QWidget):
         # Button click event connects to get_weather function
         self.get_weather_button.clicked.connect(self.get_weather)
 
-    # ------------------------- API Call Function -------------------------
+    #  API Call Function
     def get_weather(self):
         api_key = "3b4a7c5b0c13f3a6f81c8dd6a27496ad"  # Your OpenWeatherMap API key
         city = self.city_input.text()                 # Get city input text
@@ -105,7 +96,7 @@ class Weather_app(QWidget):
             # In case of invalid city/no internet/other API issues
             self.display_error(f"Error:\n{req}")
 
-    # ------------------------- Error Display Function -------------------------
+    #  Error Display Function 
     def display_error(self, message):
         self.temperature.setStyleSheet("font-size: 20px; color: red;")  # Red error text
         self.temperature.setText(message)
@@ -116,7 +107,7 @@ class Weather_app(QWidget):
         self.wind_label.clear()
         self.pressure_label.clear()
 
-    # ------------------------- Display Weather Function -------------------------
+    #  Display Weather Function 
     def display_weather(self, data):
         self.temperature.setStyleSheet("font-size: 40px;")
 
@@ -148,7 +139,7 @@ class Weather_app(QWidget):
         self.wind_label.setText(f"Wind Speed: {wind_speed} m/s")
         self.pressure_label.setText(f"Pressure: {pressure} hPa")
 
-    # ------------------------- Emoji Selector Function -------------------------
+    # Emoji Selector Function 
     @staticmethod
     def get_weather_emoji(weather_id):
         if 200 <= weather_id <= 232: return "⛈️"       # Thunderstorm
@@ -160,9 +151,12 @@ class Weather_app(QWidget):
         elif 801 <= weather_id <= 804: return "☁️"     # Cloudy
         else: return "❓"                               # Unknown
 
-# ------------------------- Application Runner -------------------------
+# Application Runner 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     weather_app = Weather_app()
-    weather_app.show()                # Display the app window
-    sys.exit(app.exec_())             # Clean exit on close
+    weather_app.show()                \
+    # Display the app window
+
+    sys.exit(app.exec_())       
+# Clean exit on close
